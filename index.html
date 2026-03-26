@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agua y comidas — hoy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" aria-labelledby="app-title">
+    <header class="app__header">
+      <h1 id="app-title">Agua y comidas — hoy</h1>
+      <p class="app__date" id="today-label" aria-live="polite"></p>
+    </header>
+
+    <section class="counter" aria-labelledby="counter-heading">
+      <h2 id="counter-heading" class="visually-hidden">Veces que has bebido agua hoy</h2>
+      <p class="counter__value" aria-live="polite">
+        <span class="counter__number" id="water-count">0</span>
+        <span class="counter__unit">vasos</span>
+      </p>
+      <p class="counter__hint">Cada toque cuenta un vaso o un trago que registres.</p>
+
+      <div class="actions">
+        <button type="button" class="btn btn--primary" id="btn-add" aria-describedby="counter-heading">
+          Tomé agua
+        </button>
+        <button type="button" class="btn btn--ghost" id="btn-undo" aria-label="Quitar el último registro de hoy">
+          Deshacer
+        </button>
+        <button type="button" class="btn btn--ghost btn--danger" id="btn-reset" aria-label="Poner el contador de hoy en cero">
+          Reiniciar hoy
+        </button>
+      </div>
+    </section>
+
+    <section class="food" aria-labelledby="food-section-title">
+      <h2 id="food-section-title" class="food__title">Comidas de hoy</h2>
+
+      <div class="food__panel food__summary" id="food-summary" aria-live="polite">
+        <h3 class="food__subhead">Totales del día</h3>
+        <dl class="macro-dl">
+          <div class="macro-dl__row">
+            <dt>Calorías</dt>
+            <dd><span id="sum-kcal">0</span> kcal</dd>
+          </div>
+          <div class="macro-dl__row">
+            <dt>Proteínas</dt>
+            <dd><span id="sum-protein">0</span> g</dd>
+          </div>
+          <div class="macro-dl__row">
+            <dt>Carbohidratos</dt>
+            <dd><span id="sum-carbs">0</span> g</dd>
+          </div>
+          <div class="macro-dl__row">
+            <dt>Grasas</dt>
+            <dd><span id="sum-fat">0</span> g</dd>
+          </div>
+        </dl>
+
+        <h3 class="food__subhead">Por tipo</h3>
+        <dl class="macro-dl macro-dl--sub">
+          <div class="macro-dl__row">
+            <dt>Comidas completas</dt>
+            <dd>
+              <span id="full-kcal">0</span> kcal ·
+              P <span id="full-protein">0</span> g ·
+              C <span id="full-carbs">0</span> g ·
+              G <span id="full-fat">0</span> g
+            </dd>
+          </div>
+          <div class="macro-dl__row">
+            <dt>Snacks</dt>
+            <dd>
+              <span id="snack-kcal">0</span> kcal ·
+              P <span id="snack-protein">0</span> g ·
+              C <span id="snack-carbs">0</span> g ·
+              G <span id="snack-fat">0</span> g
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <form class="food__panel food__form" id="food-form" novalidate>
+        <div class="field">
+          <label for="food-name">Qué comiste</label>
+          <input type="text" id="food-name" name="name" required autocomplete="off" maxlength="200" placeholder="Ej. Avena con fruta">
+        </div>
+
+        <fieldset class="meal-kind">
+          <legend class="meal-kind__legend">Tipo</legend>
+          <div class="meal-kind__options">
+            <label class="meal-kind__label">
+              <input type="radio" name="mealKind" value="full" id="meal-kind-full" checked>
+              Comida completa
+            </label>
+            <label class="meal-kind__label">
+              <input type="radio" name="mealKind" value="snack" id="meal-kind-snack">
+              Snack
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="macro-fields">
+          <div class="field">
+            <label for="food-calories">Calorías (kcal)</label>
+            <input type="number" id="food-calories" name="calories" min="0" step="1" inputmode="numeric" value="0" required>
+          </div>
+          <div class="field">
+            <label for="food-protein">Proteínas (g)</label>
+            <input type="number" id="food-protein" name="proteinG" min="0" step="0.1" inputmode="decimal" value="0">
+          </div>
+          <div class="field">
+            <label for="food-carbs">Carbohidratos (g)</label>
+            <input type="number" id="food-carbs" name="carbsG" min="0" step="0.1" inputmode="decimal" value="0">
+          </div>
+          <div class="field">
+            <label for="food-fat">Grasas (g)</label>
+            <input type="number" id="food-fat" name="fatG" min="0" step="0.1" inputmode="decimal" value="0">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary" id="food-submit">Añadir comida</button>
+      </form>
+
+      <div class="food__panel food__list-wrap">
+        <h3 class="food__subhead food__list-heading">Registro</h3>
+        <ul class="food__list" id="food-list" hidden></ul>
+        <p class="food__empty" id="food-empty">No hay comidas registradas hoy.</p>
+      </div>
+    </section>
+  </main>
+  <script src="scripts.js"></script>
+</body>
+</html>
